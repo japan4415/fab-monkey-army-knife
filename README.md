@@ -8,6 +8,7 @@ This repo includes scripts configured for automatic updates.
 - https://fabtcg.com/
 - https://gem.fabtcg.com/
 - https://cardvault.fabtcg.com/
+- https://fabrary.net/
 
 ## Prerequisites
 
@@ -16,6 +17,8 @@ This repo includes scripts configured for automatic updates.
 ## Install
 
 1. Open the raw script URL in your browser (use `raw`, not `blob`).
+   - FAB decklist to FaBrary import:
+     - https://github.com/japan4415/fab-monkey-army-knife/raw/main/fab-monkey-army-knife-fabrary-import.user.js
    - GEM history CSV export:
      - https://github.com/japan4415/fab-monkey-army-knife/raw/main/fab-monkey-army-knife-result-to-csv.user.js
    - Card Vault image URL copier:
@@ -42,6 +45,8 @@ If this is off, `@updateURL` will not be checked.
 
 ## Scripts
 
+- `fab-monkey-army-knife-fabrary-import.user.js`
+  - FAB decklist page to FaBrary import flow
 - `fab-monkey-army-knife-result-to-csv.user.js`
   - GEM history CSV export
 - `fab-monkey-army-knife-image-downloader.user.js`
@@ -60,6 +65,16 @@ On https://gem.fabtcg.com/profile/history/ the script:
 - Adds a "Copy CSV" button to copy the full history
 - Exports columns: `title`, `start_time`, `store`, `event_type`, `format`, `match_record`
 - `match_record` is the final wins-losses record (for example, `4-2`)
+
+## FAB decklist to FaBrary import
+
+On https://fabtcg.com/decklists/... the script:
+
+- Adds an `IMPORT TO FABRARY` button next to the existing `Import to GEM` button
+- Opens https://fabrary.net/decks?tab=import in a new tab
+- Prefills the FaBrary import form automatically when possible
+- Copies the generated deck text to the clipboard as a fallback
+- Auto-submits the import when the FaBrary form is ready
 
 ## Card Vault image URL copy
 
