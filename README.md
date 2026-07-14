@@ -68,7 +68,7 @@ On https://gem.fabtcg.com/profile/history/ the script:
 
 ## FAB decklist to FaBrary import
 
-On https://fabtcg.com/decklists/... the script:
+On https://fabtcg.com/decklists/... (also `/ja/decklists/...` and `/fr/decklists/...`) the script:
 
 - Adds an `IMPORT TO FABRARY` button next to the existing `Import to GEM` button
 - Opens https://fabrary.net/decks?tab=import in a new tab
