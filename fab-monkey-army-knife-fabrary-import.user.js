@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Fab Monkey Army Knife - FaBrary Import
 // @namespace    https://github.com/japan4415/fab-monkey-army-knife
-// @version      0.2.0
+// @version      0.2.5
 // @description  Add a one-click FaBrary import flow for official FAB decklists.
 // @match        https://fabtcg.com/decklists/*
 // @match        https://fabtcg.com/ja/decklists/*
