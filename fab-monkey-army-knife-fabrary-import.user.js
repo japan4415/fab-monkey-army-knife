@@ -1,9 +1,11 @@
 // ==UserScript==
 // @name         Fab Monkey Army Knife - FaBrary Import
 // @namespace    https://github.com/japan4415/fab-monkey-army-knife
-// @version      0.1.0
+// @version      0.2.0
 // @description  Add a one-click FaBrary import flow for official FAB decklists.
 // @match        https://fabtcg.com/decklists/*
+// @match        https://fabtcg.com/ja/decklists/*
+// @match        https://fabtcg.com/fr/decklists/*
 // @match        https://fabrary.net/decks*
 // @icon         https://fabtcg.com/favicon.ico
 // @grant        GM_setValue
@@ -17,7 +19,7 @@
 (() => {
   'use strict';
 
-  const FABTCG_DECK_PATH = /^\/decklists\/[^/?#]+\/?$/;
+  const FABTCG_DECK_PATH = /^\/(?:ja\/|fr\/)?decklists\/[^/?#]+\/?$/;
   const FABRARY_DECKS_PATH = /^\/decks\/?$/;
   const FABRARY_IMPORT_URL = 'https://fabrary.net/decks?tab=import';
   const FABRARY_NAME_PREFIX = 'Name: ';
@@ -168,6 +170,10 @@
 
   function findGemImportLink() {
     return Array.from(document.querySelectorAll('a')).find((link) => {
+      const href = link.href || '';
+      if (href.includes('gem.fabtcg.com/profile/decklists/import/fabtcg/')) {
+        return true;
+      }
       const text = normalizeText(link.textContent).toLowerCase();
       return text === 'import to gem';
     }) || null;
@@ -184,8 +190,8 @@
       normalizeText(document.querySelector('.player-name h2')?.textContent) || lines[1] || document.title,
       50
     );
-    const hero = findSummaryValue(lines, 'HERO');
-    const format = findSummaryValue(lines, 'FORMAT');
+    const hero = findSummaryValue(lines, ['HERO', 'ヒーロー', 'HÉROS']);
+    const format = findSummaryValue(lines, ['FORMAT', 'フォーマット']);
     const cardLines = lines.filter((line) => /^\d+x\s+/.test(line));
 
     if (!hero) {
@@ -213,8 +219,11 @@
       .filter(Boolean);
   }
 
-  function findSummaryValue(lines, label) {
-    const index = lines.findIndex((line) => line === label);
+  function findSummaryValue(lines, labels) {
+    if (!Array.isArray(labels)) {
+      labels = [labels];
+    }
+    const index = lines.findIndex((line) => labels.includes(line));
     if (index === -1) {
       return '';
     }
